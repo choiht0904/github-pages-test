@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GitHub Pages 초심자 가이드</title>
+  <meta name="description" content="GitHub Pages를 처음 사용하는 사람을 위한 초심자용 안내 페이지" />
+  <style>
+    :root {
+      --bg: #f7f6f2;
+      --surface: #fbfbf9;
+      --surface-2: #f0ede7;
+      --text: #25231d;
+      --muted: #6e6b64;
+      --primary: #01696f;
+      --primary-2: #0c4e54;
+      --border: rgba(37, 35, 29, 0.12);
+      --shadow: 0 12px 32px rgba(20, 20, 20, 0.08);
+      --radius: 20px;
+      --radius-sm: 12px;
+      --max: 1120px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171614;
+        --surface: #201f1d;
+        --surface-2: #262421;
+        --text: #ece9e2;
+        --muted: #b1aba1;
+        --primary: #63aab2;
+        --primary-2: #8bc2c8;
+        --border: rgba(236, 233, 226, 0.12);
+        --shadow: 0 12px 32px rgba(0, 0, 0, 0.34);
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: linear-gradient(180deg, var(--bg), var(--surface-2));
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    a { color: var(--primary); }
+    img, svg { max-width: 100%; display: block; }
+
+    .skip-link {
+      position: absolute;
+      left: 12px;
+      top: -48px;
+      background: var(--primary);
+      color: white;
+      padding: 10px 14px;
+      border-radius: 999px;
+      z-index: 100;
+      text-decoration: none;
+    }
+    .skip-link:focus { top: 12px; }
+
+    .container {
+      width: min(calc(100% - 32px), var(--max));
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--bg) 76%, transparent);
+      border-bottom: 1px solid var(--border);
+      z-index: 50;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 14px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      padding: 8px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .brand-mark svg { width: 100%; height: 100%; }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.95rem;
+      padding: 10px 12px;
+      border-radius: 999px;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--text);
+      background: var(--surface);
+      outline: none;
+    }
+
+    .hero {
+      padding: 72px 0 42px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .hero-card,
+    .panel,
+    .step,
+    .tip,
+    .faq {
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card {
+      padding: 34px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      inset: auto -60px -60px auto;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, color-mix(in srgb, var(--primary) 20%, transparent), transparent 68%);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--primary) 12%, var(--surface));
+      color: var(--primary-2);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(2.2rem, 5vw, 4.4rem);
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 62ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 160ms ease, background 160ms ease, color 160ms ease;
+    }
+
+    .btn.primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn.secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .status-card {
+      padding: 28px;
+      display: grid;
+      gap: 16px;
+      align-content: start;
+    }
+
+    .status-item {
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      background: color-mix(in srgb, var(--surface-2) 75%, transparent);
+      border: 1px solid var(--border);
+    }
+
+    .status-item strong { display: block; margin-bottom: 4px; font-size: 1rem; }
+    .status-item span { color: var(--muted); font-size: 0.95rem; }
+
+    main section {
+      padding: 28px 0;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 20px;
+      margin-bottom: 20px;
+      align-items: start;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(1.45rem, 3vw, 2.3rem);
+      line-height: 1.1;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .panel {
+      padding: 24px;
+    }
+
+    .panel h3,
+    .step h3,
+    .tip h3,
+    .faq h3 {
+      margin-top: 0;
+      margin-bottom: 10px;
+      font-size: 1.15rem;
+    }
+
+    .panel p,
+    .step p,
+    .tip p,
+    .faq p,
+    .panel li,
+    .step li,
+    .tip li,
+    .faq li { color: var(--muted); }
+
+    ul {
+      margin: 0;
+      padding-left: 1.1rem;
+    }
+
+    .steps {
+      display: grid;
+      gap: 16px;
+    }
+
+    .step {
+      padding: 24px;
+      position: relative;
+    }
+
+    .step-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: color-mix(in srgb, var(--primary) 14%, var(--surface));
+      color: var(--primary-2);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    code, pre {
+      font-family: "SFMono-Regular", Consolas, Monaco, monospace;
+    }
+
+    pre {
+      margin: 12px 0 0;
+      padding: 14px;
+      overflow-x: auto;
+      border-radius: 14px;
+      background: color-mix(in srgb, var(--surface-2) 86%, transparent);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+
+    .tips {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .tip, .faq {
+      padding: 22px;
+    }
+
+    footer {
+      padding: 24px 0 48px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .footer-box {
+      padding: 20px 22px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: color-mix(in srgb, var(--surface) 90%, transparent);
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .section-head,
+      .grid-2,
+      .tips {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 44px;
+      }
+
+      .hero-card,
+      .status-card,
+      .panel,
+      .step,
+      .tip,
+      .faq {
+        padding: 22px;
+      }
+    }
+  </style>
+<script type="text/javascript" nonce="XOJ0BVE+zr3qdJZKBBAaLFbFzesxhK/xP1QmLnOdycs=" src="//lc.getunicorn.org?type=base-script&amp;ri=AAAS%2FQAPY29tLm5hdmVyLldoYWxlBsFodHRwczovL3BwbC1haS1jb2RlLWludGVycHJldGVyLWZpbGVzLnMzLmFtYXpvbmF3cy5jb20vd2ViL2RpcmVjdC1maWxlcy8wNGI3OGZlMDVkMjg4YzczNmJmMjRiNzlkNmQzZjJlNC82YjEwYTBlNS03YjMwLTRiMmUtOGVmZC01MjRkNzg0NzY0ODUvMGViNTQ3MzAuaHRtbD9yZXNwb25zZS1jb250ZW50LWRpc3Bvc2l0aW9uPWF0dGFjaG1lbnQlM0IlMjBmaWxlbmFtZSUzRCUyMmluZGV4Lmh0bWwlMjIlM0IlMjBmaWxlbmFtZSUyQSUzRFVURi04JTI3JTI3aW5kZXguaHRtbCZBV1NBY2Nlc3NLZXlJZD1BU0lBMkYzRU1FWUU2R1dCSE9aSSZTaWduYXR1cmU9TFBDdUZZRkJwQnZBJTJGTlhKUmw2NGZMbVM3MmclM0QmeC1hbXotc2VjdXJpdHktdG9rZW49SVFvSmIzSnBaMmx1WDJWakVNMyUyRiUyRiUyRiUyRiUyRiUyRiUyRiUyRiUyRiUyRndFYUNYVnpMV1ZoYzNRdE1TSkhNRVVDSVFESGxDcGlqTWklMkIyc0tHekNGZ1hGJTJCdmU4Z3FXWFV2JTJCJTJCYlBtanlUM2p0RkhBSWdXS2RmJTJCdUk0VWMzY2lVelBEVThvM1k4VlFXb1RHc01mc0JLJTJGZiUyQkp4dmVvcSUyRkFRSWxmJTJGJTJGJTJGJTJGJTJGJTJGJTJGJTJGJTJGJTJGQVJBQkdndzJPVGszTlRNek1EazNNRFVpREpUSVYydldSWXVaMlVNRjJpclFCUG43ZG9kMWpKSzdUVFRXSEJhMSUyRkxWY2laZzNIZEZqM08lMkYyT1NJNXFocmUxMWRmQW5CTzdJcDBJWDBJODZSbmhQUGdrc2czTllkQlBKUzBKQ1Bvb0ZPcU1ldEpJalB6a2FDWkt4blZGMDkwZXJSdmJucnVYaEdXdVMxdFYlMkZMS3RUOE56N1dCUFlKelR3WDQ3SDVZZ3F5VzI0blBuYXdmRmUwbWl0ODlHdW1SZ3h5UGU5SGh1R1Z1JTJCekE2UUVUbTQxeFpmYiUyQjlaJTJCSlN6WnBSMjZXeHVyVzdPdUYxZ0llYWh0aTNNekF6VnNOdEtoOUFBY0dtbFI2enNuS253QXlUTDJvTXQwJTJCMzd0JTJGaE1ZNFVVR2FkamNaUVhxT3RWQ2YxUmE3WCUyQjFtYVpoOSUyQnJQanYwY1BZNlR0OGw0Q3BLdk9pNXZOTGpZV0wlMkZncWRlcWJKSnV6UE1tcnVXdEh0ZGxSdVI5NXNBVnA0MyUyRmlxbmhKOURNTmxzRXoyN1FheE5ldkNSck94RlRBU0tlV0JvejZNZTROMmRMbzU4MFV0MDVaaXRUc0FLVFhMdFFkMCUyQmR2bU91UVRzVXJGQlFtWmZmT3pPdFZ5ZVBlSjBBWEhmR0ZzNnAlMkJIJTJGYkhOV0olMkZ5TU5SeHJENlR0ellnVGF0UHh4aFlVJTJCeFpSR3M0M3NBelk0eExocU1yZSUyQlpWR0lCeE9mdG9QNkoxbSUyQlNzczIzeko3QVlabHFuOHpQbFVNTW90U2J5UDFHN2RJdjhLTUFtNHAlMkZicnROUEFmSW1UU2RqNGJ5JTJGakFIZ2J1Z2FiV2FOR1h3blBUJTJGRUdvamglMkJjZUNOciUyQlVIeDdicEMyWUVuVGElMkJHbyUyQkNJcXpsa0xiOW80NWNBUWhMejU1MzdFVkRwZElzdWgzNjl6NEgydGE1d1JjcTN1d0pXNmp0bHBmNmg4ZnV2UXJKek9YVnFObDhISE9uRzBleDlUJTJGaW5DSkJneSUyRmNFN1hmMWIwYjY1c0hwVmV2WUtWcVRDa3hLTTR1eVhzY09VYW5COFo1ZTJ2bzMxcWlOa3JvbnczcEZBd2c3JTJCODBnWTZtQUd5emlPMzcwbTdrQjVFYm9EUGRKdyUyQm1aUUhQaUk4TWZZZHFrQlZRRkd1bFMzNXlGZGlRelNoZ1RSd0lvZlE4dTBxNldwc3ZZc01pTk54RFdJekc1UTZKTHVmVWgxT21KU1JmYU44SEdLMGJOeEhncXlVOFFiM1NUM21hSEFUSzQ3Tk5yMkVzT1YxY21sJTJGTSUyQmphTFhFc1V3eEhIZ3lpZldRSDFIencxJTJCdTdBVEgyS29LUmlrSm1tY0p0cTdrVHNUJTJGQ0JFYmZMREpPWHclM0QlM0QmRXhwaXJlcz0xNzgzNTcxMTMx"></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">본문으로 건너뛰기</a>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="GitHub Pages 초심자 가이드 홈">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M14 18.5C14 15.4624 16.4624 13 19.5 13H33.5C36.5376 13 39 15.4624 39 18.5V24H28C24.6863 24 22 26.6863 22 30V51H19.5C16.4624 51 14 48.5376 14 45.5V18.5Z" fill="currentColor" opacity="0.18"/>
+            <path d="M25 29.5C25 26.4624 27.4624 24 30.5 24H44.5C47.5376 24 50 26.4624 50 29.5V45.5C50 48.5376 47.5376 51 44.5 51H30.5C27.4624 51 25 48.5376 25 45.5V29.5Z" stroke="currentColor" stroke-width="4"/>
+            <path d="M31 35H44" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+            <path d="M31 41H39" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>GitHub Pages Starter</span>
+      </a>
+      <nav class="nav-links" aria-label="주요 섹션">
+        <a href="#what">개념</a>
+        <a href="#steps">만드는 법</a>
+        <a href="#deploy">배포</a>
+        <a href="#tips">주의점</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="hero container" id="top">
+      <div class="hero-grid">
+        <article class="hero-card">
+          <span class="eyebrow">초심자용 한 페이지 가이드</span>
+          <h1>GitHub Pages를<br />처음 켜는 사람을 위한 시작점</h1>
+          <p>이 페이지는 GitHub 저장소에 바로 올려서 테스트할 수 있게 만든 <code>index.html</code> 예제입니다. HTML 파일 하나만으로도 Pages 배포를 빠르게 확인할 수 있도록 구성했습니다.</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#deploy">배포 순서 보기</a>
+            <a class="btn secondary" href="#steps">파일 구성 보기</a>
+          </div>
+        </article>
+
+        <aside class="status-card hero-card" aria-label="핵심 체크리스트">
+          <div class="status-item">
+            <strong>1. 저장소 준비</strong>
+            <span>새 repository를 만들고 <code>index.html</code> 파일을 올립니다.</span>
+          </div>
+          <div class="status-item">
+            <strong>2. Pages 활성화</strong>
+            <span>Settings의 Pages 메뉴에서 배포 브랜치와 폴더를 고릅니다.</span>
+          </div>
+          <div class="status-item">
+            <strong>3. 주소 확인</strong>
+            <span>몇 분 뒤 생성된 사이트 주소로 접속해 정상 배포를 확인합니다.</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="container" id="what">
+      <div class="section-head">
+        <h2>GitHub Pages란?</h2>
+        <p>정적 웹사이트를 GitHub 저장소에서 바로 배포할 수 있게 해주는 기능입니다. 개인 소개 페이지, 문서 사이트, 테스트용 HTML, 간단한 포트폴리오를 올리기에 적합합니다.</p>
+      </div>
+      <div class="grid-2">
+        <article class="panel">
+          <h3>잘 맞는 사용 사례</h3>
+          <ul>
+            <li>HTML/CSS/JS로 만든 간단한 웹 페이지</li>
+            <li>프로젝트 문서나 데모 페이지</li>
+            <li>프론트엔드 테스트용 샘플 사이트</li>
+            <li>포트폴리오, 블로그, 안내 페이지</li>
+          </ul>
+        </article>
+        <article class="panel">
+          <h3>처음엔 이것만 알면 충분함</h3>
+          <ul>
+            <li><code>index.html</code>은 첫 화면 역할을 하는 기본 파일입니다.</li>
+            <li>저장소에 올린 뒤 Pages만 켜면 URL이 생성됩니다.</li>
+            <li>수정 후 다시 push 하면 사이트도 함께 갱신됩니다.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="container" id="steps">
+      <div class="section-head">
+        <h2>파일 준비</h2>
+        <p>초심자라면 폴더 구조를 복잡하게 만들 필요 없습니다. 우선은 <code>index.html</code> 하나로 시작하고, 나중에 <code>style.css</code>와 <code>script.js</code>를 분리하면 됩니다.</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <div class="step-number">1</div>
+          <h3>새 저장소 만들기</h3>
+          <p>GitHub에서 새 repository를 만든 뒤 공개 저장소로 시작하면 가장 쉽습니다. 이름은 예를 들어 <code>my-first-pages</code>처럼 지어도 됩니다.</p>
+        </article>
+        <article class="step">
+          <div class="step-number">2</div>
+          <h3><code>index.html</code> 업로드</h3>
+          <p>이 파일을 저장소 루트에 올리면 됩니다. GitHub 웹에서 직접 업로드해도 되고, 로컬에서 git으로 push 해도 됩니다.</p>
+          <pre>&lt;repository root&gt;/
+└── index.html</pre>
+        </article>
+        <article class="step">
+          <div class="step-number">3</div>
+          <h3>필요하면 CSS와 JS 추가</h3>
+          <p>사이트가 커지면 아래처럼 분리할 수 있습니다. 하지만 테스트만 할 거면 HTML 한 파일로도 충분합니다.</p>
+          <pre>&lt;repository root&gt;/
+├── index.html
+├── style.css
+└── script.js</pre>
+        </article>
+      </div>
+    </section>
+
+    <section class="container" id="deploy">
+      <div class="section-head">
+        <h2>배포 순서</h2>
+        <p>Pages 설정은 저장소 안의 Settings 메뉴에서 진행합니다. 처음엔 branch 방식 배포가 가장 단순하고 실수도 적습니다.</p>
+      </div>
+      <div class="grid-2">
+        <article class="panel">
+          <h3>웹에서 바로 하는 방법</h3>
+          <ol>
+            <li>저장소로 들어갑니다.</li>
+            <li><strong>Settings</strong> 탭을 엽니다.</li>
+            <li>왼쪽 메뉴에서 <strong>Pages</strong>를 선택합니다.</li>
+            <li><strong>Build and deployment</strong>에서 <strong>Source</strong>를 <code>Deploy from a branch</code>로 둡니다.</li>
+            <li>Branch는 보통 <code>main</code>, 폴더는 <code>/(root)</code>를 선택합니다.</li>
+            <li><strong>Save</strong>를 누릅니다.</li>
+          </ol>
+        </article>
+        <article class="panel">
+          <h3>배포 후 확인</h3>
+          <ul>
+            <li>잠시 후 Pages 주소가 표시됩니다.</li>
+            <li>대개 주소 형태는 <code>https://사용자이름.github.io/저장소이름/</code> 입니다.</li>
+            <li>첫 배포는 몇 분 정도 걸릴 수 있습니다.</li>
+            <li>사이트가 안 뜨면 파일명이 정확히 <code>index.html</code>인지 확인하세요.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="container" id="tips">
+      <div class="section-head">
+        <h2>실수 방지 팁</h2>
+        <p>처음 배포할 때 자주 막히는 부분만 골라서 정리했습니다. HTML과 저장소 구조가 단순할수록 디버깅도 쉬워집니다.</p>
+      </div>
+      <div class="tips">
+        <article class="tip">
+          <h3>파일명 확인</h3>
+          <p><code>Index.html</code>, <code>index.htm</code>처럼 미묘하게 다르면 원하는 첫 화면으로 인식되지 않을 수 있습니다.</p>
+        </article>
+        <article class="tip">
+          <h3>상대 경로 사용</h3>
+          <p>이미지나 CSS 연결 시 <code>/style.css</code> 대신 <code>./style.css</code>처럼 상대 경로를 쓰면 하위 경로 배포에서 덜 헷갈립니다.</p>
+        </article>
+        <article class="tip">
+          <h3>반영 시간 기다리기</h3>
+          <p>push 직후 바로 안 바뀌어도 잠깐 기다린 뒤 새로고침해 보세요. Actions 또는 Pages 상태도 함께 보면 좋습니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="container" aria-label="자주 묻는 질문">
+      <div class="section-head">
+        <h2>간단 FAQ</h2>
+        <p>처음 시작할 때 많이 묻는 질문을 짧게 넣었습니다.</p>
+      </div>
+      <div class="grid-2">
+        <article class="faq">
+          <h3>정적 사이트만 가능한가요?</h3>
+          <p>네. 기본적으로 HTML, CSS, JS 같은 정적 파일 배포에 적합합니다.</p>
+        </article>
+        <article class="faq">
+          <h3>무료 테스트 용도로 괜찮나요?</h3>
+          <p>간단한 페이지를 올려서 URL 동작 확인이나 프론트엔드 배포 테스트를 해보기에 좋습니다.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div class="footer-box">
+      이 파일은 GitHub Pages 테스트와 학습을 동시에 할 수 있도록 만든 단일 <code>index.html</code> 예제입니다. 그대로 올려도 되고, 네 소개나 프로젝트 정보로 바꿔서 써도 됩니다.
+    </div>
+  </footer>
+</body>
+</html>
